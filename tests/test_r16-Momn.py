@@ -40,7 +40,6 @@ def test_r16_statement_coverage(level, expected):
 
 
 # Branch coverage
-
 @pytest.mark.parametrize(
     ("level", "expected"),
     [
