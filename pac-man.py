@@ -64,7 +64,7 @@ def run_game(keys: dict[str, int], state: str, game: GameState) -> None:
     pygame.display.set_caption("Pacman")
 
     clock = pygame.time.Clock()
-    points: dict[str, int] = dict()
+    points: dict[str, int] = {"width": 1920, "height": 1056}
 
     # One pass of this loop is one visit to the main menu and the game
     # started from it. Going back to the menu after the name screen
