@@ -33,7 +33,7 @@ lint: venv
 
 test: install
 	@$(PIP) install -q pytest pytest-cov
-	@$(PYTHON) -m pytest --cov=rules --cov-branch --cov-report=term-missing
+	@$(PYTHON) -m pytest --cov=rules --cov=highscores --cov-branch --cov-report=term-missing
 
 lint-strict: venv
 	@$(PIP) install -q flake8 mypy
