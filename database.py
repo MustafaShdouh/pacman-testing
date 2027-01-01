@@ -7,6 +7,7 @@ The database is one file, highscores.db, with one table:
 Like highscores.py, these functions only do the storage. The rules for
 valid names, valid scores and the top 10 live in rules.py.
 """
+
 import os
 import sqlite3
 from contextlib import closing
@@ -14,7 +15,7 @@ from contextlib import closing
 from highscores import load_highscores
 from rules import is_valid_score
 
-DATABASE_FILE = 'highscores.db'
+DATABASE_FILE = "highscores.db"
 
 CREATE_TABLE = """
 CREATE TABLE IF NOT EXISTS highscores (
@@ -37,10 +38,10 @@ def save_scores(scores: dict[str, int], path: str = DATABASE_FILE) -> None:
 
     with closing(sqlite3.connect(path)) as connection, connection:
         connection.execute(CREATE_TABLE)
-        connection.execute('DELETE FROM highscores')
+        connection.execute("DELETE FROM highscores")
         connection.executemany(
-            'INSERT INTO highscores (name, score) VALUES (?, ?)',
-            scores.items())
+            "INSERT INTO highscores (name, score) VALUES (?, ?)", scores.items()
+        )
 
 
 def load_scores(path: str = DATABASE_FILE) -> dict[str, int] | None:
@@ -59,13 +60,20 @@ def load_scores(path: str = DATABASE_FILE) -> dict[str, int] | None:
 
     if not os.path.exists(path):
         old_scores = load_highscores() or {}
-        save_scores({name: score for name, score in old_scores.items()
-                     if is_valid_score(score)}, path)
+        save_scores(
+            {
+                name: score
+                for name, score in old_scores.items()
+                if is_valid_score(score)
+            },
+            path,
+        )
 
     try:
         with closing(sqlite3.connect(path)) as connection:
-            return dict(connection.execute(
-                'SELECT name, score FROM highscores ORDER BY rowid'))
+            return dict(
+                connection.execute("SELECT name, score FROM highscores ORDER BY rowid")
+            )
     except sqlite3.DatabaseError:
         print(f"Can't read {path}. Delete it to start a new one.")
         return None
