@@ -25,7 +25,7 @@ REMAINING_SC_CASES = [
 TIME_UP_EP_CASES = [
     pytest.param(90, False, id="R08-EP-05"),
     pytest.param(-50, True, id="R08-EP-06", marks=pytest.mark.xfail(
-        reason="R08-EP-06, see findings.md", strict=True)),
+        reason="R08-EP-06", strict=True)),
 ]
 
 TIME_UP_SC_CASES = [
@@ -38,7 +38,7 @@ LIMIT_BVA_CASES = [
     pytest.param(149, 0, False, id="R08-BVA-01"),
     pytest.param(150, 0, True, id="R08-BVA-02"),
     pytest.param(151, 0, True, id="R08-BVA-03", marks=pytest.mark.xfail(
-        reason="R08-BVA-03, see findings.md", strict=True)),
+        reason="R08-BVA-03", strict=True)),
     pytest.param(159, 10, False, id="R08-BVA-04"),
     pytest.param(160, 10, True, id="R08-BVA-05"),
 ]

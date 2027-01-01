@@ -18,10 +18,10 @@ EP_CASES = [
     pytest.param(b'{"Laith": 700', None, WRONG_FORMAT, id="R20-EP-03"),
     pytest.param(b'\x81\x82', None, WRONG_FORMAT, id="R20-EP-04",
                  marks=pytest.mark.xfail(
-                     reason="R20-EP-04, see findings.md", strict=True)),
+                     reason="R20-EP-04", strict=True)),
     pytest.param(b'[700, 200]', None, WRONG_FORMAT, id="R20-EP-05",
                  marks=pytest.mark.xfail(
-                     reason="R20-EP-05, see findings.md", strict=True)),
+                     reason="R20-EP-05", strict=True)),
 ]
 
 BVA_CASES = [
