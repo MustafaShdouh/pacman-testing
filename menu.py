@@ -3,7 +3,7 @@ from assets import MENU_IMAGES
 from time import time
 from typing import Any
 from game import count_time
-from highscores import load_highscores
+from database import load_scores
 from rules import (MAX_HIGHSCORES, is_valid_score, top_scores,
                    validate_player_name)
 
@@ -112,18 +112,18 @@ def create_menu(window: pygame.Surface, state: str,
 def display_highscores(window: pygame.Surface) -> None:
     """Draw the top 10 highscores on the scoreboard.
 
-    Reads highscores.json (R20) and skips any entry whose name is not
+    Reads the highscore database and skips any entry whose name is not
     valid (`rules.validate_player_name`, R02) or whose score is not a
     non-negative integer (`rules.is_valid_score`, R04). The best 10 of
     the rest are shown from highest to lowest (`rules.top_scores`,
-    R05). If the file is missing or contains invalid JSON, a message is
-    printed and no scores are shown.
+    R05). If the database can't be read, a message is printed and no
+    scores are shown.
 
     Args:
         window: The pygame surface to draw on.
     """
 
-    data = load_highscores() or dict()
+    data = load_scores() or dict()
     valid = {name: score for name, score in data.items()
              if validate_player_name(name) is None
              and is_valid_score(score)}

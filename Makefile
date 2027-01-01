@@ -4,7 +4,7 @@ PIP = ./venv/bin/pip
 PYTHON = ./venv/bin/python3
 
 venv: 
-	@python -m venv venv
+	@python3 -m venv venv
 
 build:
 	./build.sh

@@ -2,8 +2,8 @@ from pydantic import (BaseModel, Field,  model_validator,
                       ValidationError, ConfigDict)
 import pygame
 from assets import MENU_IMAGES, FONT
+from database import load_scores, save_scores
 from game import blur_screen
-from highscores import load_highscores, write_highscores
 from rules import (MAX_HIGHSCORES, MAX_NAME_LENGTH, is_valid_score,
                    top_scores, validate_player_name)
 
@@ -43,22 +43,21 @@ class Name(BaseModel):
 
 
 def save_score(player: Name, score: int) -> None:
-    """Save the player's score to highscores.json.
+    """Save the player's score to the highscore database.
 
     Loads the existing scores, sets the entry for the player's name
     (stripped of surrounding spaces) to `score`, drops entries with an
     invalid name (R02) or score (R04), keeps only the top 10
-    (`rules.top_scores`, R05) and writes the file back. An existing
-    entry with the same name is overwritten. Nothing is saved if the
-    file is missing or contains invalid JSON (R20), or if the score is
-    not a non-negative integer (R04).
+    (`rules.top_scores`, R05) and stores the result. An existing entry
+    with the same name is overwritten. Nothing is saved if the database
+    can't be read, or if the score is not a non-negative integer (R04).
 
     Args:
         player: The validated player whose name is used as the key.
         score: The score to save.
     """
 
-    data = load_highscores()
+    data = load_scores()
     if data is None or not is_valid_score(score):
         return
 
@@ -66,7 +65,7 @@ def save_score(player: Name, score: int) -> None:
               if validate_player_name(name) is None
               and is_valid_score(value)}
     scores[player.player_name.strip()] = score
-    write_highscores(top_scores(scores, MAX_HIGHSCORES))
+    save_scores(top_scores(scores, MAX_HIGHSCORES))
 
 
 def input_name(window: pygame.Surface, points: dict[str, int],

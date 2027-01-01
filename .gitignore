@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 .coverage
 htmlcov/
+highscores.db
 .DS_Store
 dist/
 build/
