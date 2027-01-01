@@ -1,6 +1,6 @@
 # Running the tests
 
-Run all commands from the project root (`testingProject/`).
+Run all commands from the project root.
 
 ## Setup
 
