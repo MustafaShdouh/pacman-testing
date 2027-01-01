@@ -1,6 +1,7 @@
 import pytest
 from rules import consume_pacgum
 from copy import deepcopy
+from typing import Any
 
 CONFIG = {'points_per_super_pacgum': 50}
 POSITION_1 = (0, 48)
@@ -48,6 +49,8 @@ bc_tests = [
 
 @pytest.mark.parametrize('pacgums, position, score, config, expected',
                          ep_tests + bva_tests + sc_tests + bc_tests)
-def test_consume_pacgum(pacgums, position, score, config, expected):
+def test_consume_pacgum(pacgums: dict[Any, Any], position: tuple[int, int],
+                        score: int, config: dict[str, int],
+                        expected: tuple[int, str]):
     pacgums = deepcopy(pacgums)
     assert consume_pacgum(pacgums, position, score, config) == expected
