@@ -36,5 +36,5 @@ bc_tests = [
 
 @pytest.mark.parametrize('name, expected',
                          ep_tests + bva_tests + sc_tests + bc_tests)
-def test_is_valid_name(name: str, expected: str | None) -> None:
+def test_validate_player_name(name: str, expected: str | None) -> None:
     assert validate_player_name(name) == expected
