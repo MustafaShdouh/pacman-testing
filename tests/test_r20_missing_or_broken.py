@@ -18,10 +18,12 @@ EP_CASES = [
     pytest.param(b'{"Laith": 700', None, WRONG_FORMAT, id="R20-EP-03"),
     pytest.param(b'\x81\x82', None, WRONG_FORMAT, id="R20-EP-04",
                  marks=pytest.mark.xfail(
-                     reason="R20-EP-04, see findings.md", strict=True)),
+                     reason="R20-EP-04: UnicodeDecodeError is not caught",
+                     strict=True)),
     pytest.param(b'[700, 200]', None, WRONG_FORMAT, id="R20-EP-05",
                  marks=pytest.mark.xfail(
-                     reason="R20-EP-05, see findings.md", strict=True)),
+                     reason="R20-EP-05: a list is returned as it is",
+                     strict=True)),
 ]
 
 BVA_CASES = [
@@ -35,12 +37,19 @@ BVA_CASES = [
 
 SC_CASES = [
     pytest.param(b'{"Nawar": 530}', {"Nawar": 530}, "", id="R20-SC-01"),
-    pytest.param(b'{"Nawar": }', None, WRONG_FORMAT, id="R20-SC-02"),
+    pytest.param(None, None, MISSING, id="R20-SC-02"),
+    pytest.param(b'{"Nawar": }', None, WRONG_FORMAT, id="R20-SC-03"),
+]
+
+BC_CASES = [
+    pytest.param(b'{"Nawar": 530}', {"Nawar": 530}, "", id="R20-BC-01"),
+    pytest.param(None, None, MISSING, id="R20-BC-02"),
+    pytest.param(b'{"Nawar": }', None, WRONG_FORMAT, id="R20-BC-03"),
 ]
 
 
 @pytest.mark.parametrize("content, expected, message",
-                         EP_CASES + BVA_CASES + SC_CASES)
+                         EP_CASES + BVA_CASES + SC_CASES + BC_CASES)
 def test_load_highscores(tmp_path: Path, capsys: pytest.CaptureFixture[str],
                          content: bytes | None,
                          expected: dict[str, int] | None,

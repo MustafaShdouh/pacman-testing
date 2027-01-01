@@ -23,9 +23,14 @@ SC_CASES = [
     pytest.param(7, 10, False, id="R03-SC-02"),
 ]
 
+BC_CASES = [
+    pytest.param(12, 10, True, id="R03-BC-01"),
+    pytest.param(7, 10, False, id="R03-BC-02"),
+]
+
 
 @pytest.mark.parametrize("level_count, minimum, expected",
-                         EP_CASES + BVA_CASES + SC_CASES)
+                         EP_CASES + BVA_CASES + SC_CASES + BC_CASES)
 def test_has_enough_levels(level_count: int, minimum: int,
                            expected: bool) -> None:
     assert has_enough_levels(level_count, minimum) is expected

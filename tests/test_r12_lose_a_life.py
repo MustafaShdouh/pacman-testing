@@ -16,6 +16,21 @@ EP_CASES = [
     pytest.param(False, True, False, False, NO_EFFECT, id="R12-EP-08"),
 ]
 
+SC_CASES = [
+    pytest.param(False, False, False, False, NO_EFFECT, id="R12-SC-01"),
+    pytest.param(True, True, False, False, EAT_GHOST, id="R12-SC-02"),
+    pytest.param(True, False, False, True, NO_EFFECT, id="R12-SC-03"),
+    pytest.param(True, False, False, False, LOSE_LIFE, id="R12-SC-04"),
+]
+
+BC_CASES = [
+    pytest.param(False, False, False, False, NO_EFFECT, id="R12-BC-01"),
+    pytest.param(True, False, True, False, NO_EFFECT, id="R12-BC-02"),
+    pytest.param(True, True, False, False, EAT_GHOST, id="R12-BC-03"),
+    pytest.param(True, False, False, True, NO_EFFECT, id="R12-BC-04"),
+    pytest.param(True, False, False, False, LOSE_LIFE, id="R12-BC-05"),
+]
+
 # Lives before a collision with a dangerous ghost, then lives after it.
 LIVES_BVA_CASES = [
     pytest.param(1, 0, id="R12-BVA-01"),
@@ -25,7 +40,8 @@ LIVES_BVA_CASES = [
 
 
 @pytest.mark.parametrize(
-    "collided, is_super, ghost_dead, invincible, expected", EP_CASES)
+    "collided, is_super, ghost_dead, invincible, expected",
+    EP_CASES + SC_CASES + BC_CASES)
 def test_ghost_collision_outcome(collided: bool, is_super: bool,
                                  ghost_dead: bool, invincible: bool,
                                  expected: str) -> None:

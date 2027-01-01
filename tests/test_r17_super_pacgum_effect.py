@@ -29,9 +29,15 @@ SC_CASES = [
     pytest.param(4000, 2000, DURATION, True, id="R17-SC-03"),
 ]
 
+BC_CASES = [
+    pytest.param(9000, 0, DURATION, False, id="R17-BC-01"),
+    pytest.param(9500, 2000, DURATION, False, id="R17-BC-02"),
+    pytest.param(4000, 2000, DURATION, True, id="R17-BC-03"),
+]
+
 
 @pytest.mark.parametrize("now, super_start, duration, expected",
-                         EP_CASES + BVA_CASES + SC_CASES)
+                         EP_CASES + BVA_CASES + SC_CASES + BC_CASES)
 def test_is_super_active(now: int, super_start: int, duration: int,
                          expected: bool) -> None:
     assert is_super_active(now, super_start, duration) is expected
